@@ -1,0 +1,46 @@
+# 依赖
+node_modules/
+
+# 压缩包
+*.zip
+
+# 构建产物
+build/
+dist/
+dist2/
+out/
+*.apk
+*.timestamp-*.mjs
+
+# Gradle / Android 本地缓存
+.gradle/
+local.properties
+.cxx/
+captures/
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 签名密钥与敏感配置（严禁入库）
+*.jks
+*.keystore
+*.pk8
+*.pem
+sign2/
+.env
+!.env.example
+
+# Windows 保留名误生成文件
+nul
+NUL
+
+# 损坏的空壳嵌套仓库（无实际内容）
+droidVNC-NG/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院设备监控Agent</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #333; font-size: 24px; margin-bottom: 8px; text-align: center; }
+        .subtitle { color: #666; text-align: center; margin-bottom: 30px; font-size: 14px; }
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .status-item:last-child { border-bottom: none; }
+        .status-label { color: #666; font-size: 14px; }
+        .status-value { color: #333; font-weight: 600; font-size: 14px; }
+        .online { color: #28a745; }
+        .offline { color: #dc3545; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5a6fd6; }
+        .btn-secondary { background: #f8f9fa; color: #333; border: 1px solid #dee2e6; }
+        .btn-secondary:hover { background: #e9ecef; }
+        .api-list {
+            margin-top: 20px;
+        }
+        .api-list h3 { font-size: 16px; color: #333; margin-bottom: 12px; }
+        .api-item {
+            background: #f8f9fa;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #495057;
+        }
+        .api-method { color: #667eea; font-weight: bold; margin-right: 8px; }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 医院设备监控Agent</h1>
+        <p class="subtitle">内网远程监控终端 · HTTP服务已启动</p>
+
+        <div class="status-card">
+            <div class="status-item">
+                <span class="status-label">HTTP服务</span>
+                <span class="status-value online">● 运行中</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">WebSocket</span>
+                <span class="status-value online">● 运行中</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">远程控制</span>
+                <span class="status-value online">● 就绪</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">日志采集</span>
+                <span class="status-value online">● 运行中</span>
+            </div>
+        </div>
+
+        <a href="/api/device/info" class="btn btn-primary">查看设备信息</a>
+        <a href="/api/device/health" class="btn btn-secondary">查看健康状态</a>
+        <a href="/api/screen/screenshot" class="btn btn-secondary">实时截图</a>
+
+        <div class="api-list">
+            <h3>可用API接口</h3>
+            <div class="api-item"><span class="api-method">GET</span>/api/device/info</div>
+            <div class="api-item"><span class="api-method">GET</span>/api/device/health</div>
+            <div class="api-item"><span class="api-method">POST</span>/api/control/tap</div>
+            <div class="api-item"><span class="api-method">POST</span>/api/control/swipe</div>
+            <div class="api-item"><span class="api-method">POST</span>/api/control/input</div>
+            <div class="api-item"><span class="api-method">GET</span>/api/logs</div>
+            <div class="api-item"><span class="api-method">GET</span>/api/screen/screenshot</div>
+        </div>
+
+        <p class="footer">Hospital Device Agent v1.0.0 · 仅供医院内网使用</p>
+    </div>
+</body>
+</html>

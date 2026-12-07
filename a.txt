@@ -1,0 +1,5 @@
+后台监控android设备 
+ F:\workBuddy\webRtcControl\web-server\backend>  npm run build
+F:\workBuddy\webRtcControl\web-server\backend> node dist\server.js
+
+http://localhost:3000/

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        权限与核心服务声明已迁移至 :agentcore 的 Manifest，
+        构建时自动合并进本 APK。本文件仅保留宿主自身的界面组件。
+    -->
+
+    <application
+        android:name=".MonitorApplication"
+        android:allowBackup="false"
+        android:icon="@drawable/sunycare_icon"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/sunycare_icon"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HospitalAgent"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

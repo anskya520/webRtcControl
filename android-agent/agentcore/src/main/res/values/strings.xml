@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">用于远程监控和控制床头设备，允许通过Web端进行远程操作。</string>
+</resources>
