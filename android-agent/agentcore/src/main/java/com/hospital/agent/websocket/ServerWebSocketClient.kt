@@ -201,6 +201,8 @@ class ServerWebSocketClient(
 
             "control_tap" -> handleControlTap(json)
             "control_swipe" -> handleControlSwipe(json)
+            "control_scroll" -> handleControlScroll(json)
+            "control_hswipe" -> handleControlHSwipe(json)
             "control_input" -> handleControlInput(json)
             "control_key" -> handleControlKey(json)
 
@@ -348,6 +350,69 @@ class ServerWebSocketClient(
 
         RemoteControlService.getInstance()?.performSwipe(x1, y1, x2, y2, duration)
         Log.d(TAG, "执行滑动: ($x1,$y1) -> ($x2,$y2)")
+    }
+
+    /**
+     * 滚动指令（Web端滚动按钮）：direction -1=向上 1=向下
+     * 服务端只传方向，坐标按当前屏幕实际尺寸计算：
+     * 沿屏幕中线滑动，幅度为屏幕高度的40%，模拟手指滚动列表/滚动条
+     */
+    private fun handleControlScroll(json: Map<String, Any>) {
+        val direction = (json["direction"] as? Number)?.toInt() ?: return
+        val scrollDown = direction >= 1
+
+        try {
+            val ctx = com.hospital.agent.AgentManager.context() ?: run {
+                Log.w(TAG, "滚动失败: AgentManager 未初始化")
+                return
+            }
+            val wm = ctx.getSystemService(android.content.Context.WINDOW_SERVICE) as android.view.WindowManager
+            val metrics = android.util.DisplayMetrics()
+            @Suppress("DEPRECATION")
+            wm.defaultDisplay.getRealMetrics(metrics)
+            val w = metrics.widthPixels.toFloat()
+            val h = metrics.heightPixels.toFloat()
+
+            val startX = w / 2f
+            val startY = if (scrollDown) h * 0.6f else h * 0.4f
+            val endY = if (scrollDown) h * 0.2f else h * 0.8f
+
+            RemoteControlService.getInstance()?.performSwipe(startX, startY, startX, endY, 300)
+            Log.d(TAG, "执行滚动: ${if (scrollDown) "向下" else "向上"} ($startX,$startY) -> ($startX,$endY), 屏幕=${w.toInt()}x${h.toInt()}")
+        } catch (e: Exception) {
+            Log.e(TAG, "滚动执行失败", e)
+        }
+    }
+
+    /**
+     * 水平滑动指令（Web端左右滑动按钮）：direction -1=向左 1=向右
+     * 沿屏幕水平中线滑动，幅度为屏幕宽度的40%，模拟手指翻页/轮播图/ViewPager切换
+     */
+    private fun handleControlHSwipe(json: Map<String, Any>) {
+        val direction = (json["direction"] as? Number)?.toInt() ?: return
+        val swipeRight = direction >= 1
+
+        try {
+            val ctx = com.hospital.agent.AgentManager.context() ?: run {
+                Log.w(TAG, "水平滑动失败: AgentManager 未初始化")
+                return
+            }
+            val wm = ctx.getSystemService(android.content.Context.WINDOW_SERVICE) as android.view.WindowManager
+            val metrics = android.util.DisplayMetrics()
+            @Suppress("DEPRECATION")
+            wm.defaultDisplay.getRealMetrics(metrics)
+            val w = metrics.widthPixels.toFloat()
+            val h = metrics.heightPixels.toFloat()
+
+            val startY = h / 2f
+            val startX = if (swipeRight) w * 0.6f else w * 0.4f
+            val endX = if (swipeRight) w * 0.2f else w * 0.8f
+
+            RemoteControlService.getInstance()?.performSwipe(startX, startY, endX, startY, 300)
+            Log.d(TAG, "执行水平滑动: ${if (swipeRight) "向右" else "向左"} ($startX,$startY) -> ($endX,$startY), 屏幕=${w.toInt()}x${h.toInt()}")
+        } catch (e: Exception) {
+            Log.e(TAG, "水平滑动执行失败", e)
+        }
     }
 
     private fun handleControlInput(json: Map<String, Any>) {

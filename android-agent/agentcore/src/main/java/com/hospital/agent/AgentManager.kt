@@ -47,6 +47,9 @@ object AgentManager {
     internal lateinit var appContext: Context
         private set
 
+    /** 获取全局ApplicationContext（未init时返回null，供模块内各组件安全获取Context） */
+    fun context(): Context? = if (::appContext.isInitialized) appContext else null
+
     private var config: Config? = null
 
     /**
