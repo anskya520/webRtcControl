@@ -1,6 +1,6 @@
 # 内网Android设备远程监控平台
 
-> 基于 droidVNC-NG 设计思想，为医院床头Android设备提供内网远程监控解决方案。
+> 基于 droidVNC-NG 设计思想，为Android设备提供内网远程监控解决方案。
 
 ## 架构概览
 
@@ -9,7 +9,7 @@
 │                            内网环境                                   │
 │                                                                         │
 │  ┌──────────────┐      ┌─────────────────┐      ┌──────────────┐        │
-│  │  Android床头  │◄────►│   机房服务器     │◄────►│  医护工作站   │        │
+│  │  Android床头  │◄────►│   机房服务器     │◄────►│     工作站   │        │
 │  │   设备 xN     │ HTTP │  (Web服务端)    │ Web  │  (浏览器)     │        │
 │  │              │ WS   │                 │      │              │        │
 │  └──────────────┘      └─────────────────┘      └──────────────┘        │
@@ -23,7 +23,7 @@
 
 ```
 remote-monitor-platform/
-├── android-agent/          # Android Agent端 (床头设备)
+├── android-agent/          # Android Agent端 
 │   ├── app/src/main/       # 源码
 │   │   ├── java/com/hospital/agent/
 │   │   │   ├── MainActivity.kt
@@ -155,7 +155,7 @@ GET /api/agent/heartbeat?deviceId=xxx
 ## 部署方案
 
 ### 1. Android Agent部署
-- 床头设备安装APK
+- 设备安装APK
 - 配置服务器地址（内网IP）
 - 开启无障碍服务权限
 - 开启悬浮窗权限（屏幕捕获）
