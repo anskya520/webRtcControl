@@ -166,7 +166,7 @@ GET /api/agent/heartbeat?deviceId=xxx
 - 启动后端服务
 - 配置Nginx反向代理
 
-## 下一步开发计划
+## 开发计划 已完成
 
 1. [ ] Android Agent核心服务开发
 2. [ ] Web服务端API开发
